@@ -1,0 +1,6 @@
+# For apps
+class apps (
+
+) {
+
+}
