@@ -13,7 +13,10 @@ class apps::osmtpd (
   service { 'smtpd' :
     ensure  => running,
     enable  => true,
-    require => Package['opensmtpd'],
+    require => [
+      Package['opensmtpd'],
+      File['/etc/smtpd/secrets'],
+    ],
   }
   
   file { '/etc/smtpd/smtpd.conf' :
