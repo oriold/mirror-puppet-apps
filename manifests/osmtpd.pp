@@ -13,6 +13,23 @@ class apps::osmtpd (
       $localhost        = 'lo0'
     }
 
+    'Gentoo' : {
+      $smtpd_config_dir = '/etc/smtpd'
+      $localhost        = 'localhost'
+
+      file { '/etc/portage/package.accept_keywords/opensmtpd' :
+        owner   => root,
+        group   => root,
+        mode    => '0644',
+        content => 'mail-mta/opensmptd ~amd64',
+      }
+      
+      package { 'mail-mta/opensmtpd' :
+        ensure  => installed,
+        require => File['/etc/portage/package.accept_keywords/opensmtpd'],
+      }
+    }
+
     default: {
       $smtpd_config_dir = '/etc/smtpd'
       $localhost        = 'localhost'
