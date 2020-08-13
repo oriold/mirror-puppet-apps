@@ -21,7 +21,7 @@ class apps::osmtpd (
         owner   => root,
         group   => root,
         mode    => '0644',
-        content => 'mail-mta/opensmtpd ~amd64',
+        content => 'mail-mta/opensmtpd ~amd64\nnet-libs/libasr ~amd64',
       }
       
       package { 'mail-mta/opensmtpd' :
