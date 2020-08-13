@@ -29,7 +29,7 @@ class apps::osmtpd (
   
   file { "$smtpd_config_dir/smtpd.conf" :
     owner   => root,
-    group   => root,
+    group   => 0,
     mode    => '0644',
     content => template('apps/smtpd.conf.erb'),
     notify  => Service['smtpd'],
@@ -37,7 +37,7 @@ class apps::osmtpd (
   ->
   file { "$smtpd_config_dir/secrets" :
     owner  => root,
-    group  => root,
+    group  => 0,
     mode   => '0640',
     source => 'puppet:///modules/apps/smtpd.secrets',
   }
