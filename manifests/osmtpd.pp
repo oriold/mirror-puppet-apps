@@ -6,21 +6,28 @@ class apps::osmtpd (
 ) inherits apps {
 
   # SMTP
-  unless $facts['os']['family'] == 'OpenBSD' {
-    package { 'opensmtpd'  :
-      ensure => installed,
+  case $facts['os']['family'] {
+
+    'OpenBSD' : {
+      $smtpd_config_dir = '/etc/mail'
+    }
+
+    default: {
+      $smtpd_config_dir = '/etc/smtpd'
+      
+      package { 'opensmtpd'  :
+        ensure => installed,
+      }
     }
   }
-
+  
   service { 'smtpd' :
     ensure  => running,
     enable  => true,
-    require => [
-      File['/etc/smtpd/secrets'],
-    ],
+    require => File["$smtpd_config_dir/secrets"],
   }
   
-  file { '/etc/smtpd/smtpd.conf' :
+  file { "$smtpd_config_dir/smtpd.conf" :
     owner   => root,
     group   => root,
     mode    => '0644',
@@ -28,7 +35,7 @@ class apps::osmtpd (
     notify  => Service['smtpd'],
   }
   ->
-  file { '/etc/smtpd/secrets' :
+  file { "$smtpd_config_dir/secrets" :
     owner  => root,
     group  => root,
     mode   => '0640',
