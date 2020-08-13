@@ -3,12 +3,12 @@
 # This is the smtpd server system-wide configuration file.
 # See smtpd.conf(5) for more information.
 
-table aliases file:/etc/smtpd/aliases
-table secrets file:/etc/smtpd/secrets
+table aliases file:<%= @smtpd_config_dir %>/aliases
+table secrets file:<%= @smtpd_config_dir %>/secrets
 
 # To accept external mail, replace with: listen on all
 #
-listen on localhost
+listen on <%= @localhost %>
 
 action "local" mbox alias <aliases>
 action "relay" relay host <%= @smtp_relay_url %> auth <secrets>

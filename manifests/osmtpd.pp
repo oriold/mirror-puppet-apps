@@ -10,10 +10,12 @@ class apps::osmtpd (
 
     'OpenBSD' : {
       $smtpd_config_dir = '/etc/mail'
+      $localhost        = 'lo0'
     }
 
     default: {
       $smtpd_config_dir = '/etc/smtpd'
+      $localhost        = 'localhost'
       
       package { 'opensmtpd'  :
         ensure => installed,
