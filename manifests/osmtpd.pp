@@ -18,10 +18,10 @@ class apps::osmtpd (
       $localhost        = 'localhost'
 
       file { '/etc/portage/package.accept_keywords/opensmtpd' :
-        owner   => root,
-        group   => root,
-        mode    => '0644',
-        content => 'mail-mta/opensmtpd ~amd64\nnet-libs/libasr ~amd64',
+        owner  => root,
+        group  => root,
+        mode   => '0644',
+        source => 'puppet:///modules/apps/portage.smtpd',
       }
       
       package { 'mail-mta/opensmtpd' :
