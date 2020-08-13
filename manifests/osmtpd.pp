@@ -6,7 +6,7 @@ class apps::osmtpd (
 ) inherits apps {
 
   # SMTP
-  if $facts['os']['family'] != 'OpenBSD' {
+  unless $facts['os']['family'] == 'OpenBSD' {
     package { 'opensmtpd'  :
       ensure => installed,
     }
@@ -16,7 +16,6 @@ class apps::osmtpd (
     ensure  => running,
     enable  => true,
     require => [
-      Package['opensmtpd'],
       File['/etc/smtpd/secrets'],
     ],
   }
