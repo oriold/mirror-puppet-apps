@@ -25,7 +25,6 @@ class apps::osmtpd (
     group   => root,
     mode    => '0644',
     content => template('apps/smtpd.conf.erb'),
-    require => Package['opensmtpd'],
     notify  => Service['smtpd'],
   }
   ->
