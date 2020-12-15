@@ -38,14 +38,14 @@ class apps::vpn (
         owner  => root,
         group  => root,
         mode   => '0644',
-        source => 'puppet:///modules/options.l2tpd.client.template',
+        source => 'puppet:///modules/apps/options.l2tpd.client.template',
       }
 
       file { '/etc/tinyproxy/tinyproxy.conf.template' :
         owner  => root,
         group  => root,
         mode   => '0644',
-        source => 'puppet:///modules/tinyproxy.conf.template',
+        source => 'puppet:///modules/apps/tinyproxy.conf.template',
       }
 
     }
