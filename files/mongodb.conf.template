@@ -1,0 +1,17 @@
+conn MONGODB-PSK
+     authby=secret
+     pfs=no
+     auto=add
+     keyingtries=3
+     dpddelay=30
+     dpdtimeout=120
+     dpdaction=clear
+     rekey=yes
+     ikelifetime=8h
+     keylife=1h
+     type=transport
+     left=IP_ADDRESS
+     leftprotoport=17/1701
+     right=VPN_IP
+     rightprotoport=17/1701
+     

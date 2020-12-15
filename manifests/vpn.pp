@@ -1,0 +1,49 @@
+
+# Set the templates for the MongoDB VPN
+class apps::vpn (
+
+) inherits apps {
+
+  # Templates
+  case $facts['os']['family'] {
+
+    'Gentoo' : {
+
+      file { '/etc/ipsec.d/mongodb.secrets.template' :
+        owner  => root,
+        group  => root,
+        mode   => '0644',
+        source => 'puppet:///modules/apps/mongodb.secrets.template',
+      }
+
+      file { '/etc/ipsec.secrets.template' :
+        ensure => absent,
+      }
+      
+      file { '/etc/ipsec.d/mongodb.conf.template' :
+        owner  => root,
+        group  => root,
+        mode   => '0644',
+        source => 'puppet:///modules/apps/mongodb.conf.template',
+      }
+
+      file { '/etc/xl2tpd/xl2tpd.conf.template' :
+        owner  => root,
+        group  => root,
+        mode   => '0644',
+        source => 'puppet:///modules/apps/xl2tpd.conf.template',
+      }
+
+      file { '/etc/ppp/options.l2tpd.client.template' :
+        owner  => root,
+        group  => root,
+        mode   => '0644',
+        source => 'puppet:///modules/options.l2tpd.client.template',
+      }
+
+    }
+
+  }
+
+}
+
