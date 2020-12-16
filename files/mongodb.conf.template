@@ -1,5 +1,6 @@
 conn mongodb
      authby=secret
+     auto=add
      keyingtries=3
      dpddelay=30
      dpdtimeout=120
