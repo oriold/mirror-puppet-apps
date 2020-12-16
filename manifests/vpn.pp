@@ -9,7 +9,7 @@ class apps::vpn (
 
     'Gentoo' : {
 
-      file { '/etc/ipsec.d/mongodb.secrets.template' :
+      file { '/etc/ipsec.mongodb.secrets.template' :
         owner  => root,
         group  => root,
         mode   => '0644',
@@ -20,7 +20,7 @@ class apps::vpn (
         ensure => absent,
       }
       
-      file { '/etc/ipsec.d/mongodb.conf.template' :
+      file { '/etc/ipsec.mongodb.conf.template' :
         owner  => root,
         group  => root,
         mode   => '0644',
