@@ -9,6 +9,20 @@ class apps::vpn (
 
     'Gentoo' : {
 
+      file { '/etc/ipsec.conf' :
+        owner  => root,
+        group  => root,
+        mode   => '0644',
+        source => 'puppet:///modules/apps/ipsec.conf',
+      }
+
+      file { '/etc/ipsec.conf' :
+        owner  => root,
+        group  => root,
+        mode   => '0600',
+        source => 'puppet:///modules/apps/ipsec.secrets',
+      }
+
       file { '/etc/ipsec.mongodb.secrets.template' :
         owner  => root,
         group  => root,
