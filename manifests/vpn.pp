@@ -16,7 +16,7 @@ class apps::vpn (
         source => 'puppet:///modules/apps/ipsec.conf',
       }
 
-      file { '/etc/ipsec.conf' :
+      file { '/etc/ipsec.secrets' :
         owner  => root,
         group  => root,
         mode   => '0600',
