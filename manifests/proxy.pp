@@ -1,7 +1,5 @@
-# Firewall module
-
+# Configure a Proxy
 class apps::proxy (
-
   $proxy_tor           = undef,
   $proxy_https         = undef,
   $squid_debug         = undef,
@@ -11,7 +9,7 @@ class apps::proxy (
   $squid_outgoing_ipv6 = undef,
   $squid_package       = undef,
 
-) {
+) inherits apps {
 
   # HTTP proxy
   package { $squid_package :
