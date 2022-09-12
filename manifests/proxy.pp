@@ -19,7 +19,7 @@ class apps::proxy (
   service { 'squid' :
     ensure  => running,
     enable  => true,
-    require => File['/var/squid/cache/00'],
+    require => File["${squid_cache_dir}/00"],
   }
 
   file { '/etc/squid/squid.conf' :
@@ -30,20 +30,20 @@ class apps::proxy (
     notify  => Service['squid'],
   }
 
-  file { '/var/squid/cache/00' :
+  file { "${squid_cache_dir}/00" :
     ensure  => directory,
     owner   => squid,
     group   => squid,
     mode    => '0750',
     require => [
-      Package["${squid_package}"],
+      Package[${squid_package}],
       File['/etc/squid/squid.conf'],
     ],
   }
 
   exec { 'create_squid_cache' :
     command => '/usr/sbin/squid -z > /dev/null 2>&1',
-    creates => '/var/squid/cache/00',
+    creates => "${squid_cache_dir}/00",
     cwd     => '/root',
   }
 }
