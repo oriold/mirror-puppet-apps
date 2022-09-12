@@ -36,7 +36,7 @@ class apps::proxy (
     group   => squid,
     mode    => '0750',
     require => [
-      Package["${squid_package}""],
+      Package["${squid_package}"],
       File['/etc/squid/squid.conf'],
     ],
   }
