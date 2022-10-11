@@ -7,6 +7,7 @@ class apps::proxy (
   $squid_cache_size    = '2048',
   $squid_outgoing_ipv4 = undef,
   $squid_outgoing_ipv6 = undef,
+  $squid_owner         = 'squid',
   $squid_package       = undef,
 
 ) inherits apps {
@@ -32,8 +33,8 @@ class apps::proxy (
 
   file { "${squid_cache_dir}/00" :
     ensure  => directory,
-    owner   => squid,
-    group   => squid,
+    owner   => $squid_owner,
+    group   => $squid_owner,
     mode    => '0750',
     require => [
       Package["${squid_package}"],
