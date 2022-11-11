@@ -1,0 +1,15 @@
+[global]
+access control = no
+auth file = /etc/ppp/chap-secrets
+debug avp = no
+debug network = yes
+debug packet = no
+debug state = yes
+debug tunnel = yes
+max retries = 1024
+ 
+[lac vpn-connection]
+lns=VPN_IP
+ppp debug = yes
+pppoptfile = /etc/ppp/options.l2tpd.client
+length bit = yes

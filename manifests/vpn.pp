@@ -102,7 +102,7 @@ class apps::vpn (
         owner  => root,
         group  => root,
         mode   => '0644',
-        source => 'puppet:///modules/apps/xl2tpd.conf.template',
+        source => 'puppet:///modules/apps/Debian/xl2tpd.conf.template',
       }
 
       file { '/etc/ppp/options.l2tpd.client.template' :
