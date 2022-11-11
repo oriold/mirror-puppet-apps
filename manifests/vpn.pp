@@ -119,6 +119,13 @@ class apps::vpn (
         source => 'puppet:///modules/apps/tinyproxy.conf.template',
       }
 
+      file { '/etc/NetworkManager/conf.d/70-oriol.conf' :
+        owner  => root,
+        group  => root,
+        mode   => '0644',
+        source => 'puppet:///modules/apps/70-oriol.conf',
+      }
+
     }
 
   }
