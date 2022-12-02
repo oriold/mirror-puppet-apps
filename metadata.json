@@ -1,11 +1,11 @@
 {
     "name": "base",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "author": "Oriol Demaria",
     "summary": "Random classes",
     "license": "ISC",
-    "source": "git@gitlab.the-grid.xyz:puppet/puppet-apps.git",
-    "project_page": "https://gitlab.the-grid.xyz/puppet/puppet-apps",
+    "source": "ssh://git@gitlab.galaxybox.eu:2200/puppet/puppet-apps.git",
+    "project_page": "https://gitlab.galaxybox.eu/puppet/puppet-apps",
     "issues_url": null,
     "dependencies": [ 
 	{
